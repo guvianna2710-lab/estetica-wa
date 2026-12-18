@@ -62,11 +62,13 @@ export type AdminBlock = { id: string; professional_id: string | null; starts_at
 export type EventRequest = { id: string; name: string; whatsapp: string; email: string | null; event_date: string; package: string; message: string | null; created_at: string };
 export type Agenda = { appointments: AdminAppointment[]; blocks: AdminBlock[]; bridal: EventRequest[] };
 
+const authError = (code?: string) => new Error(code === 'bloqueado' ? 'Muitas tentativas de senha. Espere 15 minutos e tente de novo.' : 'Senha incorreta.');
 const adminError = (e: { message: string }) => new Error(e.message.includes('unauthorized') ? 'Senha incorreta.' : 'Não foi possível concluir. Tente novamente.');
 
 export async function adminAgenda(pwd: string, from: string, to: string) {
   const { data, error } = await db.rpc('salao_admin_agenda', { p_salon: S, p_pwd: pwd, p_from: from, p_to: to });
   if (error) throw adminError(error);
+  if (data && 'error' in data) throw authError(data.error);
   return data as Agenda;
 }
 export async function adminSetStatus(pwd: string, id: string, status: string) {
@@ -85,6 +87,7 @@ export async function adminDeleteBlock(pwd: string, id: string) {
 export async function adminUpcomingBlocks(pwd: string) {
   const { data, error } = await db.rpc('salao_admin_upcoming_blocks', { p_salon: S, p_pwd: pwd });
   if (error) throw adminError(error);
+  if (!Array.isArray(data)) throw authError(data?.error);
   return data as AdminBlock[];
 }
 export async function adminSetHours(pwd: string, weekday: number, closed: boolean, opens: string, closes: string) {
