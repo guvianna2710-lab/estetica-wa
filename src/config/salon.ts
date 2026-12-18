@@ -75,7 +75,7 @@ export const salon = {
       'A Estética WA une experiência e tecnologia: equipamentos modernos como Laser Lavieen e Ultraformer, protocolos personalizados e uma avaliação cuidadosa antes de cada tratamento. No mesmo endereço fica o salão Bell Beauty, para você cuidar de tudo em uma só visita.',
     points: ['Avaliação personalizada antes de cada tratamento', 'Tecnologias modernas para rosto e corpo', 'Salão Bell Beauty no mesmo endereço'],
   },
-  partner: { name: 'Bell Beauty', instagram: 'bellbeautyestetica', text: 'Cabelo, unhas, cílios e sobrancelhas no salão vizinho, no mesmo endereço.' },
+  partner: { site: 'https://bell-beauty-2l9.pages.dev', name: 'Bell Beauty', instagram: 'bellbeautyestetica', text: 'Cabelo, unhas, cílios e sobrancelhas no salão vizinho, no mesmo endereço.' },
   promos: [
     { name: 'Limpeza de pele completa', price: 'R$ 100', note: 'com peeling de diamante, extração e máscara de LED' },
     { name: 'Corrente russa', price: 'R$ 30', note: 'por sessão' },

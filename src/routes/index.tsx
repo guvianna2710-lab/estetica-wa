@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Check, Leaf, MapPin, Navigation, Sparkles, Star, Syringe, Waves } from 'lucide-react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Check, Leaf, MapPin, Navigation, Sparkles, Star, Syringe, Waves } from 'lucide-react';
 import { salon, pageHead, mapsUrl } from '@/config/salon';
 import { SectionTitle, Logo } from '@/components/layout';
 import { Reveal, Tilt, Counter, GoldDust, useSpotlight } from '@/components/fx';
@@ -29,6 +29,54 @@ function useOpenNow() {
     return () => clearInterval(t);
   }, []);
   return state;
+}
+
+/** Carrossel: arrastar com o mouse, setas no computador, deslizar no celular. */
+function SnapRow({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const drag = useRef({ down: false, x: 0, left: 0, moved: false });
+  const [edge, setEdge] = useState({ start: true, end: false });
+  const update = () => {
+    const el = ref.current; if (!el) return;
+    setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
+  };
+  useEffect(() => {
+    update();
+    const move = (e: PointerEvent) => {
+      const d = drag.current, el = ref.current; if (!d.down || !el) return;
+      const dx = e.clientX - d.x;
+      if (Math.abs(dx) > 5) d.moved = true;
+      el.scrollLeft = d.left - dx;
+    };
+    const up = () => {
+      const el = ref.current; if (!drag.current.down || !el) return;
+      drag.current.down = false; el.classList.remove('dragging');
+    };
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+    window.addEventListener('resize', update);
+    return () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('resize', update); };
+  }, []);
+  const go = (dir: number) => { const el = ref.current; if (el) el.scrollBy({ left: dir * el.clientWidth * 0.75, behavior: 'smooth' }); };
+  return (
+    <div className="snap-wrap">
+      <div
+        className="snap-row"
+        ref={ref}
+        onScroll={update}
+        onDragStart={(e) => e.preventDefault()}
+        onPointerDown={(e) => {
+          if (e.pointerType !== 'mouse' || e.button !== 0 || !ref.current) return;
+          drag.current = { down: true, x: e.clientX, left: ref.current.scrollLeft, moved: false };
+          ref.current.classList.add('dragging');
+        }}
+        onClickCapture={(e) => { if (drag.current.moved) { e.preventDefault(); e.stopPropagation(); drag.current.moved = false; } }}
+      >
+        {children}
+      </div>
+      <button type="button" className="snap-nav prev" aria-label="Fotos anteriores" disabled={edge.start} onClick={() => go(-1)}><ChevronLeft size={22} /></button>
+      <button type="button" className="snap-nav next" aria-label="Próximas fotos" disabled={edge.end} onClick={() => go(1)}><ChevronRight size={22} /></button>
+    </div>
+  );
 }
 
 function Home() {
@@ -113,7 +161,7 @@ function Home() {
             Direto do Instagram da Estética WA. Arraste para o lado.
           </SectionTitle>
         </div>
-        <div className="snap-row">
+        <SnapRow>
           {salon.gallery.slice(0, 10).map((g, i) => (
             <Link to="/galeria" search={{ categoria: g.cat }} key={g.src} className="snap-card" style={{ animationDelay: `${i * 60}ms` }}>
               <img src={g.src} alt={g.title} loading="lazy" width={330} height={420} />
@@ -121,7 +169,7 @@ function Home() {
             </Link>
           ))}
           <Link to="/galeria" className="snap-card snap-more"><span>Ver galeria completa <ArrowRight size={18} /></span></Link>
-        </div>
+        </SnapRow>
       </section>
 
       <section className="section container keune">
@@ -176,7 +224,10 @@ function Home() {
             <span className="eyebrow">NO MESMO ENDEREÇO</span>
             <h3>{salon.partner.name}</h3>
             <p>{salon.partner.text}</p>
-            <a href={`https://instagram.com/${salon.partner.instagram}`} target="_blank" rel="noreferrer" className="btn btn-ghost">@{salon.partner.instagram} <ArrowUpRight size={15} /></a>
+            <div className="row wrap" style={{ justifyContent: 'center' }}>
+              {salon.partner.site && <a href={salon.partner.site} target="_blank" rel="noreferrer" className="btn btn-gold">Visitar o site <ArrowUpRight size={15} /></a>}
+              <a href={`https://instagram.com/${salon.partner.instagram}`} target="_blank" rel="noreferrer" className="btn btn-ghost">@{salon.partner.instagram} <ArrowUpRight size={15} /></a>
+            </div>
           </Reveal>
         </div>
       </section>
