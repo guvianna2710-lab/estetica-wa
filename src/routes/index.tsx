@@ -220,15 +220,6 @@ function Home() {
               </Reveal>
             ))}
           </div>
-          <Reveal className="partner">
-            <span className="eyebrow">NO MESMO ENDEREÇO</span>
-            <h3>{salon.partner.name}</h3>
-            <p>{salon.partner.text}</p>
-            <div className="row wrap" style={{ justifyContent: 'center' }}>
-              {salon.partner.site && <a href={salon.partner.site} target="_blank" rel="noreferrer" className="btn btn-gold">Visitar o site <ArrowUpRight size={15} /></a>}
-              <a href={`https://instagram.com/${salon.partner.instagram}`} target="_blank" rel="noreferrer" className="btn btn-ghost">@{salon.partner.instagram} <ArrowUpRight size={15} /></a>
-            </div>
-          </Reveal>
         </div>
       </section>
 
