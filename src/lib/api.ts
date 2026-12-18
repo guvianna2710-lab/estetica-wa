@@ -14,13 +14,16 @@ export type Professional = { id: string; name: string; specialty: string; photo:
 export type Slot = { professional_id: string; professional_name: string; starts_at: string; ends_at: string };
 export type Booking = { code: string; name: string; services: string; professional: string; starts_at: string; ends_at: string; price: number; status: string };
 
+export type Hours = { weekday: number; opens: string; closes: string; closed: boolean };
+
 export async function fetchCatalog() {
-  const [services, professionals] = await Promise.all([
+  const [services, professionals, hours] = await Promise.all([
     db.from('salao_services').select('id,name,category,description,duration,price').eq('salon_id', S).order('sort'),
     db.from('salao_professionals').select('id,name,specialty,photo,service_ids,work_days').eq('salon_id', S).order('name'),
+    db.from('salao_business_hours').select('weekday,opens,closes,closed').eq('salon_id', S).order('weekday'),
   ]);
   if (services.error || professionals.error) throw new Error('Não foi possível carregar os serviços. Tente novamente.');
-  return { services: services.data as Service[], professionals: professionals.data as Professional[] };
+  return { services: services.data as Service[], professionals: professionals.data as Professional[], hours: (hours.data ?? []) as Hours[] };
 }
 
 export const catalogQuery = { queryKey: ['catalog'], queryFn: fetchCatalog, staleTime: 60_000 };
@@ -76,5 +79,15 @@ export async function adminAddBlock(pwd: string, professional: string, start: st
 }
 export async function adminDeleteBlock(pwd: string, id: string) {
   const { error } = await db.rpc('salao_admin_delete_block', { p_salon: S, p_pwd: pwd, p_id: id });
+  if (error) throw adminError(error);
+}
+
+export async function adminUpcomingBlocks(pwd: string) {
+  const { data, error } = await db.rpc('salao_admin_upcoming_blocks', { p_salon: S, p_pwd: pwd });
+  if (error) throw adminError(error);
+  return data as AdminBlock[];
+}
+export async function adminSetHours(pwd: string, weekday: number, closed: boolean, opens: string, closes: string) {
+  const { error } = await db.rpc('salao_admin_set_hours', { p_salon: S, p_pwd: pwd, p_weekday: weekday, p_closed: closed, p_opens: opens, p_closes: closes });
   if (error) throw adminError(error);
 }

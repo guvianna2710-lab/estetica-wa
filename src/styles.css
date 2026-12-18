@@ -531,3 +531,43 @@ input[type='date'], input[type='time'] { color-scheme: dark; }
 .snap-nav.prev { left: max(12px, calc((100vw - 1180px) / 2 - 26px)); }
 .snap-nav.next { right: max(12px, calc((100vw - 1180px) / 2 - 26px)); }
 @media (hover: none) { .snap-nav { display: none; } .snap-row { cursor: auto; } }
+
+/* ---------- agenda (estilo Rafa Barber) ---------- */
+.admin { width: min(680px, 100% - 28px); }
+.admin-switch { display: flex; gap: 8px; margin-bottom: 14px; }
+.admin-switch button { flex: 1; padding: 12px 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg2); color: var(--muted); font: 600 13px var(--sans); letter-spacing: .04em; text-transform: uppercase; display: inline-flex; gap: 6px; align-items: center; justify-content: center; }
+.admin-switch button.on { background: var(--gold-grad); color: #03161a; border-color: transparent; }
+.ag-upd { font-size: 13px; margin-bottom: 8px; }
+.ag-day { font: 600 20px var(--sans); text-transform: uppercase; letter-spacing: .05em; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--gold); display: flex; justify-content: space-between; align-items: baseline; }
+.ag-day small { font: 500 12px var(--sans); color: var(--muted); text-transform: none; letter-spacing: 0; }
+.ag-card { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; padding: 14px; margin: 10px 0; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); }
+.ag-card.done { opacity: .5; }
+.ag-card strong { font: 600 18px var(--sans); }
+.ag-card p { font-size: 14px; }
+.ag-card em { color: var(--gold); font-style: normal; }
+.ag-time { font: 700 26px/1 var(--cond); color: var(--gold); display: grid; align-content: start; gap: 4px; min-width: 70px; }
+.ag-time small { font: 400 12px var(--sans); color: var(--muted); }
+.btn.wa { border-color: #2e8b4b; }
+.sched .muted { font-size: 14px; }
+.sched-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 6px; }
+.sched-pick input, .sched-pick select, .wk select { width: 100%; padding: 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
+.sched-info { margin: 8px 0; }
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; margin-top: 10px; }
+.slot { display: grid; justify-items: center; gap: 2px; padding: 10px 4px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg2); color: var(--text); font: 600 16px var(--cond); }
+.slot small { font: 400 11px var(--sans); color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slot:hover:not(:disabled) { border-color: var(--gold); }
+.slot.bl { background: rgba(224,113,95,.16); border-color: var(--danger); }
+.slot.bl small { color: #f0a597; }
+.slot.bk { border-color: #2e8b4b; background: rgba(46,139,75,.12); cursor: default; }
+.slot.bk small { color: #7fc59a; }
+.sched-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.ok-msg { color: var(--ok); min-height: 22px; font-size: 14px; margin-top: 8px; }
+.wk-list { display: grid; gap: 8px; margin-top: 10px; }
+.wk { display: grid; grid-template-columns: 88px auto 1fr 1fr; gap: 8px; align-items: center; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg2); }
+.wk.head { background: none; border: 0; padding: 0 10px; color: var(--muted); }
+.wk.off select { opacity: .35; }
+.wk .ck { display: flex; gap: 6px; align-items: center; font-size: 14px; white-space: nowrap; }
+.wk .ck input { width: 18px; height: 18px; accent-color: var(--gold); }
+.blk-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.blk-item b { text-transform: capitalize; }
+@media (max-width: 520px) { .wk.head { display: none; } .wk { grid-template-columns: 62px auto 1fr 1fr; gap: 6px; padding: 8px; } .wk b { font-size: 13px; } .wk .ck { font-size: 12px; } .wk select { padding: 8px 4px; font-size: 14px; } .admin-switch button { font-size: 11px; } }

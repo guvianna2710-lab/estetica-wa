@@ -61,7 +61,8 @@ function Schedule() {
     if (step === 1 && professional && !compatible.some((p) => p.id === professional)) setProfessional('');
     setStep(step + 1);
   };
-  const dayDisabled = (d: Date) => !compatible.some((p) => (!professional || p.id === professional) && p.work_days.includes(d.getDay()));
+  const closedDays = (catalog?.hours ?? []).filter((h) => h.closed).map((h) => h.weekday);
+  const dayDisabled = (d: Date) => closedDays.includes(d.getDay()) || !compatible.some((p) => (!professional || p.id === professional) && p.work_days.includes(d.getDay()));
   const canNext = step === 1 ? selected.length > 0 && compatible.length > 0 : step === 2 ? true : step === 3 ? !!slot : form.name.trim().length >= 2 && form.whatsapp.replace(/\D/g, '').length >= 10;
   const uniqueSlots = Array.from(new Map((slots.data ?? []).map((s) => [s.starts_at, s])).values());
   const periods = [

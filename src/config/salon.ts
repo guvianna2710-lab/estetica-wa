@@ -82,6 +82,7 @@ export const salon = {
     { name: 'PRP Full Face', price: 'R$ 450', note: 'promoção' },
     { name: 'Micropigmentação', price: 'R$ 700', note: 'sobrancelha e boca' },
   ],
+  requestsTab: 'Pacotes',
   testimonialsSource: 'Google',
   googleRating: { value: 5, count: 14 },
   testimonials: [
